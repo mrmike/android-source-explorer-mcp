@@ -1,17 +1,17 @@
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 from .config import config
 import json
 import fnmatch
 from pathlib import Path
 from .parser.tree_sitter_parser import parse_file, extract_method, extract_class_members, extract_class_hierarchy
 
-# Create FastMCP server
-mcp = FastMCP(
+# Create MCP server
+mcp = MCPServer(
     "android-sources",
     dependencies=["mcp[cli]", "tree-sitter", "tree-sitter-java", "tree-sitter-kotlin", "httpx"]
 )
 
-# Note: We've removed the on_shutdown decorator as it's not supported in this version of FastMCP.
+# Note: We've removed the on_shutdown decorator as it's not supported in this version of MCPServer.
 # LSP cleanup will be handled by the OS terminating the process group.
 
 def get_index() -> dict[str, str]:
@@ -121,7 +121,7 @@ def list_class_members(class_name: str) -> list[str]:
         return [f"Failed to parse class: {e}"]
 
 @mcp.tool()
-def search_in_source(pattern: str, class_name: str = None, limit: int = 20) -> list[str]:
+def search_in_source(pattern: str, class_name: str | None = None, limit: int = 20) -> list[str]:
     """Search for a text/regex pattern within a specific class or across all synced files (if class_name is omitted)."""
     import re
     try:
@@ -168,7 +168,7 @@ def search_in_source(pattern: str, class_name: str = None, limit: int = 20) -> l
     return results if results else ["No matches found."]
 
 @mcp.tool()
-def list_available_versions(artifact: str = None) -> str:
+def list_available_versions(artifact: str | None = None) -> str:
     """List available versions for an AndroidX artifact (e.g. 'androidx.compose.runtime:runtime')."""
     from .sync.artifact_catalog import get_artifacts_in_group
     

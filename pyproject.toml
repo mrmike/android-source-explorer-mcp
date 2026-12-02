@@ -10,13 +10,13 @@ license = "Apache-2.0"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
-    "mcp[cli]>=1.1.2",
-    "httpx>=0.27.0",
-    "tree-sitter>=0.24.0",
-    "tree-sitter-java>=0.23.0",
-    "tree-sitter-kotlin>=0.1.0",
-    "click>=8.0.0",
-    "rich>=13.0.0",
+    "mcp[cli]>=2.3.0",
+    "httpx>=0.29.0",
+    "tree-sitter>=0.27.0",
+    "tree-sitter-java>=0.23.5",
+    "tree-sitter-kotlin>=1.1.0",
+    "click>=8.5.1",
+    "rich>=15.0.0",
 ]
 
 [project.scripts]
