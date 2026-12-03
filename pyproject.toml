@@ -21,3 +21,11 @@ dependencies = [
 
 [project.scripts]
 android-source-explorer = "android_source_explorer.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
