@@ -63,3 +63,6 @@ test_ts_basic.py
 explore_ast.py
 test_server.py
 \n# Gemini CLI data\n.gemini/
+
+# Pytest cache
+.pytest_cache/
